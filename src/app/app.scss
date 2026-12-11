@@ -1,13 +1,19 @@
-// Si usás Google Fonts, agregalas en index.html o angular.json:
-// Playfair Display (700, 900) y Montserrat (400, 600, 700)
+@use 'sass:color';
+
+// ---------- Variables de colores ----------
 
 $color-bg-dark: #0a0a0a;
 $color-gold: #d4a017;
 $color-white: #f5f5f0;
 $color-gray: #b8b8b8;
+$color-whatsapp: #25d366;
+
+// ---------- Variables de tipografías ----------
 
 $font-display: 'Playfair Display', serif;
 $font-body: 'Montserrat', sans-serif;
+
+// ---------- Contenedor principal ----------
 
 .app-container {
     position: relative;
@@ -86,7 +92,6 @@ $font-body: 'Montserrat', sans-serif;
         letter-spacing: 0.15em;
     }
 
-    // Nuevo: agrupa links + botón para que queden pegados entre sí
     &__menu {
         display: flex;
         align-items: center;
@@ -113,7 +118,6 @@ $font-body: 'Montserrat', sans-serif;
         }
     }
 
-    // Botón más bajo, solo dentro del navbar
     &__cta {
         padding-top: 0.55rem;
         padding-bottom: 0.55rem;
@@ -135,7 +139,7 @@ $font-body: 'Montserrat', sans-serif;
     letter-spacing: 0.08em;
 
     padding: 0.7rem 2rem;
-    border-radius: 0px;
+    border-radius: 0;
     cursor: pointer;
     transition: all 0.2s ease;
 
@@ -145,7 +149,7 @@ $font-body: 'Montserrat', sans-serif;
         color: #1a1400;
 
         &:hover {
-            background: darken($color-gold, 8%);
+            background: color.adjust($color-gold, $lightness: -8%);
         }
     }
 
@@ -230,23 +234,25 @@ $font-body: 'Montserrat', sans-serif;
     display: block;
     width: 16px;
     height: 16px;
+
     border-right: 2px solid $color-white;
     border-bottom: 2px solid $color-white;
+
     transform: rotate(45deg);
     animation: bounce 2s infinite;
 }
 
 @keyframes bounce {
-    0%, 100% { transform: rotate(45deg) translate(0, 0); }
-    50% { transform: rotate(45deg) translate(4px, 4px); }
+    0%, 100% {
+        transform: rotate(45deg) translate(0, 0);
+    }
+
+    50% {
+        transform: rotate(45deg) translate(4px, 4px);
+    }
 }
 
-
-
-
 // ---------- Botón flotante de WhatsApp ----------
-
-$color-whatsapp: #25d366;
 
 .whatsapp-btn {
     position: fixed;
@@ -267,7 +273,12 @@ $color-whatsapp: #25d366;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 
     cursor: pointer;
-    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
 
     &:hover {
         background: $color-whatsapp;
